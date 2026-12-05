@@ -1,441 +1,414 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DILEX | Choose Your Destiny</title>
+<title>DILEX - The Choice Experience</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:wght@500;700&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@500;700&family=Rajdhani:wght@500;700&family=Poppins:wght@400;600;700&family=Lalezar&family=Vazirmatn:wght@400;600;800&family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&family=Orbitron:wght@400;700&family=Space+Grotesk:wght@400;700&family=Rajdhani:wght@400;700&family=Poppins:wght@400;700&family=Lalezar&family=Vazirmatn:wght@400;700&family=Noto+Sans:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --gold:#e8bd68;
-  --red:#8d2637;
-  --dark:#170d12;
-  --cream:#fff1d5;
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(circle at top,#fff8e8,#d9c4a7);
+color:#321d20;
+font-family:Vazirmatn,Arial,sans-serif;
+min-height:100vh;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  color:var(--cream);
-  background:
-    radial-gradient(ellipse at 50% 20%,#58212b 0%,transparent 55%),
-    linear-gradient(145deg,#160c12,#2b101a 55%,#10090d);
-  font-family:'Vazirmatn',sans-serif;
-  transition:.3s;
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
 }
-button,select {font:inherit}
-button {cursor:pointer}
-.topbar {
-  position:fixed;top:18px;left:18px;z-index:20;
+.logo{
+font-family:Cinzel,serif;
+font-size:30px;
+letter-spacing:4px;
+color:#4b1420;
 }
-.menu-button {
-  border:1px solid var(--gold);
-  color:var(--gold);
-  background:#26121dcc;
-  border-radius:14px;
-  padding:12px 17px;
-  font-size:22px;
-  backdrop-filter:blur(12px);
+button,select{font:inherit}
+.menu{
+background:#fff7e8;
+border:1px solid #d8b56d;
+border-radius:12px;
+padding:12px;
+cursor:pointer;
 }
-.menu {
-  display:none;
-  position:absolute;top:58px;left:0;
-  width:260px;padding:20px;
-  border:1px solid #d9ae5e88;
-  border-radius:18px;
-  background:#1c1019f5;
-  box-shadow:0 15px 50px #0009;
-  backdrop-filter:blur(15px);
+.settings{
+display:none;
+position:absolute;
+top:75px;
+left:15px;
+background:#fff8eb;
+padding:20px;
+border:1px solid #d8b56d;
+border-radius:18px;
+z-index:10;
+box-shadow:0 10px 30px #0002;
 }
-.menu.open {display:block;animation:appear .25s ease}
-.menu label {display:block;margin:13px 0 6px;color:var(--gold)}
-.menu select {
-  width:100%;padding:11px;border-radius:10px;
-  color:white;background:#38202b;
-  border:1px solid #8d6570;
+.settings.show{display:grid;gap:12px}
+.settings select{
+padding:10px;
+border-radius:8px;
+border:1px solid #d8b56d;
 }
-.brand {
-  text-align:center;padding:28px 10px 0;
-  font-family:'Cinzel',serif;
-  font-size:clamp(30px,7vw,54px);
-  letter-spacing:5px;color:var(--gold);
-  text-shadow:0 0 25px #d9a74b66;
+main{
+width:min(850px,94%);
+margin:auto;
+text-align:center;
+padding:15px 0 50px;
 }
-.subtitle {text-align:center;color:#d8bda1;margin:4px}
-main {
-  width:min(720px,92%);
-  margin:25px auto 50px;
-  text-align:center;
+.lamp{
+font-size:100px;
+filter:drop-shadow(0 10px 15px #8b5b20);
+animation:float 3s infinite ease-in-out;
 }
-.lamp-area {
-  position:relative;height:230px;
-  display:flex;align-items:center;justify-content:center;
+@keyframes float{
+50%{transform:translateY(-10px)}
 }
-.lamp {
-  font-size:125px;
-  filter:drop-shadow(0 0 18px #e5ad4e99);
-  animation:float 3s ease-in-out infinite;
+.dilo{
+background:#fff8eb;
+border:1px solid #d8b56d;
+border-radius:18px;
+padding:15px;
+max-width:500px;
+margin:10px auto 25px;
+line-height:2;
 }
-.smoke {
-  position:absolute;top:10px;
-  width:130px;height:120px;
-  border-radius:50%;
-  background:radial-gradient(ellipse,#d9b6a244,transparent 70%);
-  filter:blur(15px);
-  animation:smoke 4s infinite alternate;
+.progress{
+height:6px;
+background:#d7c6a7;
+border-radius:10px;
+overflow:hidden;
+margin:20px auto;
+max-width:550px;
 }
-.genie {
-  position:absolute;top:0;
-  font-size:65px;
-  filter:drop-shadow(0 0 16px #e5bd6a);
-  animation:float 2.5s infinite ease-in-out;
+.progress div{
+height:100%;
+background:#8b283b;
+width:0;
+transition:.3s;
 }
-.question-card {
-  border:1px solid #d9ad5c88;
-  background:linear-gradient(140deg,#351923dd,#1d1119ee);
-  border-radius:24px;padding:25px;
-  box-shadow:0 15px 50px #0005, inset 0 0 30px #d6a34a0c;
+h1{
+font-size:clamp(22px,4vw,34px);
+line-height:1.9;
 }
-.progress {
-  height:5px;background:#54313b;
-  border-radius:9px;overflow:hidden;margin-bottom:22px;
+.choices{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
 }
-.progress div {
-  height:100%;width:0;background:var(--gold);
-  transition:.3s;
+.choice{
+padding:25px 15px;
+min-height:120px;
+background:linear-gradient(145deg,#fffaf0,#f0e2c9);
+border:1px solid #c8a66b;
+border-radius:20px;
+font-size:18px;
+cursor:pointer;
+transition:.2s;
 }
-.counter {color:#d8b77c;font-size:13px}
-h2 {font-size:clamp(21px,4vw,29px);line-height:1.8}
-.options {display:grid;gap:13px;margin-top:25px}
-.option {
-  border:1px solid #c99d58;
-  background:#4b202c;
-  color:#fff2d9;
-  border-radius:14px;padding:17px;
-  transition:.2s;
+.choice:hover{
+transform:translateY(-4px);
+border-color:#8b283b;
 }
-.option:hover {
-  transform:translateY(-3px);
-  background:#71303e;
-  box-shadow:0 5px 25px #d5a14b33;
+.hidden{display:none!important}
+.result{
+background:#fff8eb;
+border:1px solid #d8b56d;
+border-radius:22px;
+padding:25px;
+margin-top:25px;
+line-height:2;
 }
-.option.selected {
-  background:#98703a;color:#160d12;
-  border-color:#ffe0a0;
+.restart{
+background:#4b1420;
+color:white;
+border:0;
+border-radius:12px;
+padding:13px 25px;
+cursor:pointer;
 }
-.next {
-  display:none;margin:20px auto 0;
-  border:0;border-radius:12px;
-  padding:13px 35px;background:var(--gold);
-  color:#241016;font-weight:bold;
+@media(max-width:600px){
+.choices{grid-template-columns:1fr}
+.choice{min-height:90px}
+.lamp{font-size:75px}
 }
-.result {
-  display:none;border:1px solid var(--gold);
-  border-radius:22px;padding:28px;
-  background:#2c1720;
-  margin-top:20px;
-}
-.result h2 {color:var(--gold)}
-.result p {line-height:2}
-.result-icon {font-size:65px}
-.restart {
-  border:0;border-radius:12px;
-  padding:13px 25px;background:var(--gold);
-  font-weight:bold;
-}
-.footer {text-align:center;color:#a88b82;font-size:12px;padding:20px}
-@keyframes float {50%{transform:translateY(-12px)}}
-@keyframes smoke {to{transform:translateY(-18px) scale(1.2);opacity:.5}}
-@keyframes appear {from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-  <button class="menu-button" onclick="toggleMenu()">☰</button>
-  <div class="menu" id="menu">
-    <strong style="color:var(--gold)">⚙ تنظیمات DILEX</strong>
-    <label id="languageLabel">زبان سایت</label>
-    <select id="language" onchange="changeLanguage(this.value)">
-      <option value="fa">🇮🇷 فارسی</option>
-      <option value="en">🇬🇧 English</option>
-      <option value="zh">🇨🇳 中文</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="ar">🇸🇦 العربية</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="bn">🇧🇩 বাংলা</option>
-      <option value="pt">🇵🇹 Português</option>
-      <option value="id">🇮🇩 Indonesia</option>
-    </select>
-
-    <label id="fontLabel">انتخاب فونت</label>
-    <select id="font" onchange="changeFont(this.value)">
-      <option value="Vazirmatn">Vazirmatn</option>
-      <option value="Cinzel">Cinzel</option>
-      <option value="Playfair Display">Playfair Display</option>
-      <option value="Orbitron">Orbitron</option>
-      <option value="Space Grotesk">Space Grotesk</option>
-      <option value="Rajdhani">Rajdhani</option>
-      <option value="Poppins">Poppins</option>
-      <option value="Lalezar">Lalezar</option>
-      <option value="Noto Sans">Noto Sans</option>
-      <option value="Noto Serif">Noto Serif</option>
-      <option value="Arial">Arial</option>
-    </select>
-  </div>
-</div>
-
 <header>
-  <div class="brand">DILEX</div>
-  <div class="subtitle" id="tagline">هر انتخاب، یک راز از تو آشکار می‌کند</div>
+<div class="logo">DILEX</div>
+<button class="menu" onclick="toggleMenu()">☰ <span id="menuText">منو</span></button>
+
+<div class="settings" id="settings">
+<label id="languageLabel">زبان</label>
+<select id="language">
+<option value="fa">🇮🇷 فارسی</option>
+<option value="en">🇬🇧 English</option>
+<option value="zh">🇨🇳 中文</option>
+<option value="hi">🇮🇳 हिन्दी</option>
+<option value="es">🇪🇸 Español</option>
+<option value="ar">🇸🇦 العربية</option>
+<option value="fr">🇫🇷 Français</option>
+<option value="bn">🇧🇩 বাংলা</option>
+<option value="pt">🇵🇹 Português</option>
+<option value="id">🇮🇩 Indonesia</option>
+</select>
+
+<label id="fontLabel">فونت</label>
+<select id="font">
+<option>Cinzel</option>
+<option>Playfair Display</option>
+<option>Orbitron</option>
+<option>Space Grotesk</option>
+<option>Rajdhani</option>
+<option>Poppins</option>
+<option>Lalezar</option>
+<option>Vazirmatn</option>
+<option>Noto Sans</option>
+<option>Noto Serif</option>
+<option>Arial</option>
+</select>
+</div>
 </header>
 
 <main>
-  <div class="lamp-area">
-    <div class="smoke"></div>
-    <div class="genie">🧞</div>
-    <div class="lamp">🪔</div>
-  </div>
+<div class="lamp">🪔</div>
+<div class="dilo" id="dilo">
+من DILO هستم؛ چراغ را بیدار کردی. انتخاب‌هایت آسان نخواهند بود...
+</div>
 
-  <section class="question-card" id="game">
-    <div class="progress"><div id="progress"></div></div>
-    <div class="counter" id="counter"></div>
-    <h2 id="question"></h2>
-    <div class="options" id="options"></div>
-    <button class="next" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
-  </section>
+<p id="counter">سؤال ۱ از ۵۰</p>
+<div class="progress"><div id="bar"></div></div>
 
-  <section class="result" id="result">
-    <div class="result-icon">🔮</div>
-    <h2 id="resultTitle"></h2>
-    <h3 id="resultName"></h3>
-    <p id="resultDescription"></p>
-    <p id="resultStrength"></p>
-    <p id="resultChallenge"></p>
-    <button class="restart" onclick="restart()" id="restartText">شروع دوباره</button>
-  </section>
+<section id="quiz">
+<h1 id="question"></h1>
+<div class="choices">
+<button class="choice" id="a" onclick="choose(0)"></button>
+<button class="choice" id="b" onclick="choose(1)"></button>
+</div>
+<p id="hint">یکی را انتخاب کن؛ سؤال بعدی خودکار نمایش داده می‌شود.</p>
+</section>
+
+<section class="result hidden" id="result">
+<h1 id="resultTitle">تحلیل شخصیت تو</h1>
+<p id="resultBody"></p>
+<button class="restart" onclick="restart()">شروع دوباره</button>
+</section>
 </main>
 
-<div class="footer">DILEX © Choose wisely. Discover yourself.</div>
-
 <script>
-const translations = {
-fa:{
-tag:"هر انتخاب، یک راز از تو آشکار می‌کند",
-language:"زبان سایت",font:"انتخاب فونت",
-question:"سؤال",next:"سؤال بعدی ←",
-result:"نتیجه انتخاب‌های تو",
-restart:"شروع دوباره",
-questions:[
-["اگر حقیقتی تلخ بتواند زندگی یک انسان را نابود کند، چه می‌کنی؟","حقیقت را می‌گویم، حتی اگر دردناک باشد","حقیقت را پنهان می‌کنم تا از او محافظت کنم"],
-["اگر برای نجات یک نفر مجبور شوی از آرزوی بزرگی دست بکشی؟","آرزویم را قربانی می‌کنم","مسیر خودم را ادامه می‌دهم"],
-["اگر قدرت تغییر یک تصمیم از گذشته را داشته باشی؟","اشتباه گذشته را اصلاح می‌کنم","گذشته را می‌پذیرم و تغییر نمی‌دهم"],
-["اگر همه به تو اعتماد کنند اما تو به هیچ‌کس اعتماد نداشته باشی؟","به‌تدریج به دیگران فرصت می‌دهم","تنها به خودم تکیه می‌کنم"],
-["اگر انتخابت بین آزادی خودت و امنیت دیگران باشد؟","آزادی را انتخاب می‌کنم","امنیت دیگران را انتخاب می‌کنم"]
-]},
+const questions = [
+["اگر حقیقتی بتواند زندگی هزاران نفر را بهتر کند اما زندگی یک انسان بی‌گناه را نابود کند، آن را آشکار می‌کنی؟","آری؛ حقیقت را می‌گویم، حتی با پیامد سنگین","نه؛ از آن یک انسان محافظت می‌کنم"],
+["اگر بتوانی اشتباه بزرگی از گذشته را پاک کنی اما تمام درس‌هایی را که از آن گرفته‌ای از دست بدهی، این کار را می‌کنی؟","گذشته را اصلاح می‌کنم","درس‌ها را نگه می‌دارم"],
+["ترجیح می‌دهی همه تو را به‌خاطر کاری درست دوست داشته باشند که انجام نداده‌ای، یا به‌خاطر حقیقتی سخت از تو فاصله بگیرند؟","محبوبیت ناعادلانه","صداقت، حتی با تنهایی"],
+["اگر برای نجات آینده‌ات مجبور شوی قولی مهم را بشکنی، چه می‌کنی؟","آینده‌ام را انتخاب می‌کنم","به قولم وفادار می‌مانم"],
+["اگر بتوانی افکار دیگران را بخوانی اما دیگر هیچ‌کس نتواند به تو اعتماد کند، این توانایی را می‌پذیری؟","دانستن افکار پنهان","حفظ اعتماد دیگران"],
+["یک تصمیم کاملاً منطقی که قلبت با آن مخالف است، یا تصمیمی احساسی که ممکن است همه‌چیز را تغییر دهد؟","منطق مطمئن","احساس پرخطر"],
+["اگر موفقیت تو فقط با شکست کسی ممکن شود که به تو اعتماد کرده، موفقیت را می‌پذیری؟","موفقیت را می‌پذیرم","از آن می‌گذرم"],
+["ترجیح می‌دهی پاسخ یک راز بزرگ را بدانی و آرامشت را از دست بدهی، یا تا ابد در آرامش ناآگاه بمانی؟","دانستن حقیقت","حفظ آرامش"],
+["اگر بتوانی زمان را متوقف کنی اما هر بار بخشی از خاطراتت محو شود، از آن استفاده می‌کنی؟","قدرت توقف زمان","حفظ خاطرات"],
+["می‌توانی آینده‌ی خودت را دقیق بدانی، اما دیگر حق تغییر مسیرت را نداشته باشی؛ می‌پذیری؟","آگاهی از آینده","آزادی انتخاب"],
+["اگر عدالت با بخشیدن یک خطاکار به دست آید اما حق قربانی نادیده گرفته شود، کدام را انتخاب می‌کنی؟","فرصت دوباره برای خطاکار","اولویت دادن به حق قربانی"],
+["ترجیح می‌دهی تنها کسی باشی که حقیقت را می‌داند، یا همراه جمعی باشی که همگی به یک دروغ آرامش‌بخش باور دارند؟","تنهایی حقیقت","همراهی آرامش‌بخش"],
+["اگر برای جلوگیری از یک فاجعه مجبور شوی تصمیمی بگیری که همه آن را ظالمانه می‌دانند، انجامش می‌دهی؟","مسئولیت تصمیم را می‌پذیرم","از تصمیم دوری می‌کنم"],
+["زندگی طولانی و قابل پیش‌بینی، یا زندگی کوتاه‌تر اما پر از انتخاب‌های ناشناخته؟","ثبات و پیش‌بینی","ناشناخته و آزادی"],
+["اگر کسی که دوستش داری از تو بخواهد حقیقتی را پنهان کنی که بر سرنوشت دیگران اثر دارد، چه می‌کنی؟","حفظ رابطه","گفتن حقیقت"],
+["ترجیح می‌دهی توانایی فوق‌العاده‌ای داشته باشی که هیچ‌کس آن را باور نکند، یا توانایی معمولی‌ات را همه تحسین کنند؟","توانایی واقعی ناشناخته","تحسین عمومی"],
+["اگر بتوانی یک نفر را از رنجی بزرگ نجات دهی اما فرصت کمک به صد نفر دیگر را از دست بدهی، چه می‌کنی؟","نجات یک نفر","کمک به تعداد بیشتر"],
+["آیا حاضر می‌شوی برای رسیدن به هدفی ارزشمند، سال‌ها از خواسته‌ی شخصی خودت صرف‌نظر کنی؟","فداکاری برای هدف","حفظ خواسته شخصی"],
+["ترجیح می‌دهی همیشه بتوانی نظر دیگران را تغییر دهی، یا هیچ‌وقت تحت تأثیر نظر دیگران قرار نگیری؟","قدرت متقاعدسازی","استقلال فکری"],
+["اگر یک حقیقت تلخ بتواند رابطه‌ای مهم را نجات دهد، آن را در بدترین زمان ممکن بیان می‌کنی؟","بیان فوری حقیقت","صبر برای زمان مناسب"],
+["اگر انتخابت میان آزادی کامل بدون امنیت و امنیت کامل بدون آزادی باشد، کدام را می‌خواهی؟","آزادی با خطر","امنیت با محدودیت"],
+["ترجیح می‌دهی اشتباهت برای همیشه ثبت شود اما جبرانش کنی، یا هیچ‌کس از آن باخبر نشود و هرگز جبران نکنی؟","پذیرش و جبران","پنهان ماندن"],
+["اگر بتوانی تنها یک ویژگی را در جهان تغییر دهی، نابرابری را کم می‌کنی یا اختیار انسان‌ها را بیشتر می‌کنی؟","کاهش نابرابری","افزایش اختیار فردی"],
+["حقیقتی که امیدت را می‌گیرد، یا امیدی که بر پایه‌ی حقیقت نیست؟","حقیقت بدون امید","امید بدون قطعیت"],
+["اگر برای حفظ صلح مجبور شوی از حق خودت بگذری، این کار را می‌کنی؟","گذشت برای صلح","ایستادگی برای حق"],
+["ترجیح می‌دهی دیگران تو را دقیقاً همان‌طور که هستی بشناسند، یا نسخه‌ای بهتر از تو را باور کنند؟","شناخته شدن واقعی","تصویر آرمانی"],
+["اگر فرصتی بی‌تکرار داشته باشی که موفقیتت تضمین شده اما ارزش‌هایت را تغییر می‌دهد، می‌پذیری؟","پذیرفتن فرصت","حفظ ارزش‌ها"],
+["یک زندگی پر از تجربه و شکست، یا زندگی آرامی که هیچ‌وقت از مرز امن خود خارج نشوی؟","تجربه و احتمال شکست","آرامش و امنیت"],
+["اگر بتوانی رنج یک نفر را به خودت منتقل کنی و او نجات یابد، این انتخاب را می‌کنی؟","پذیرفتن بار او","حفظ توان خود"],
+["ترجیح می‌دهی در تصمیمی مهم سریع و ناقص عمل کنی، یا دیر تصمیم بگیری و احتمال از دست رفتن فرصت را بپذیری؟","اقدام سریع","بررسی بیشتر"],
+["اگر همه شواهد علیه دوستت باشد اما درونت به بی‌گناهی او باور داشته باشد، از او دفاع می‌کنی؟","اعتماد به شهود و دوستی","پیروی از شواهد"],
+["قدرت شروع دوباره از صفر، یا توانایی ادامه دادن بدون خستگی در مسیر فعلی؟","شروع دوباره","ادامه دادن"],
+["اگر موفقیت جمعی به نادیده گرفتن سهم تو وابسته باشد، سکوت می‌کنی؟","سکوت برای نتیجه جمعی","مطالبه حق خود"],
+["ترجیح می‌دهی همه اشتباهاتت را به یاد بیاوری و از آن‌ها بیاموزی، یا خاطرات دردناک را فراموش کنی؟","یادگیری از همه چیز","رهایی از خاطرات سنگین"],
+["اگر بتوانی جلوی یک تصمیم اشتباه را بگیری اما آزادی انتخاب فرد دیگری را محدود کنی، دخالت می‌کنی؟","دخالت برای جلوگیری از خطا","احترام به اختیار او"],
+["یک حقیقت پیچیده که فقط تعداد کمی می‌فهمند، یا توضیحی ساده که همه می‌پذیرند اما کامل نیست؟","دقت و پیچیدگی","سادگی و پذیرش"],
+["اگر برای وفادار ماندن به اصولت مجبور شوی جایگاه مهمی را از دست بدهی، می‌پذیری؟","حفظ اصول","حفظ جایگاه"],
+["ترجیح می‌دهی همیشه فرصت جبران داشته باشی، یا هیچ‌وقت اشتباه بزرگی نکنی؟","فرصت جبران","بی‌خطا بودن"],
+["اگر بتوانی نتیجه‌ی یک انتخاب را ببینی اما خود انتخاب را تغییر ندهی، دانستنش را می‌خواهی؟","دیدن نتیجه","انتخاب بدون دانستن"],
+["در یک بحران، ترجیح می‌دهی مسئولیت تصمیم نهایی را بپذیری یا در گروهی تصمیم بگیری و مسئولیت تقسیم شود؟","مسئولیت فردی","مسئولیت مشترک"],
+["اگر بخشیدن کسی باعث آرامش تو شود اما او هیچ‌وقت مسئولیت کارش را نپذیرد، می‌بخشی؟","بخشیدن برای آرامش","انتظار برای پذیرش مسئولیت"],
+["ترجیح می‌دهی یک آرزوی بزرگ را با احتمال شکست دنبال کنی، یا چند هدف کوچک را با احتمال موفقیت بالا؟","آرزوی بزرگ","هدف‌های مطمئن"],
+["اگر بتوانی تنها یک چیز را حفظ کنی، خاطراتت یا توانایی ساختن خاطرات تازه را انتخاب می‌کنی؟","حفظ خاطرات گذشته","امکان تجربه‌های تازه"],
+["اگر سکوت تو از یک بی‌عدالتی جلوگیری نکند، اما اعتراضت هزینه‌ای سنگین داشته باشد، اعتراض می‌کنی؟","اعتراض با وجود هزینه","سکوت و حفظ موقعیت"],
+["ترجیح می‌دهی دیگران به تصمیم‌هایت اعتماد کنند، یا همیشه دلیل تمام تصمیم‌هایت را بدانند؟","اعتماد دیگران","شفافیت کامل"],
+["اگر برای تحقق یک هدف مشترک مجبور شوی روش مورد علاقه‌ات را کنار بگذاری، انعطاف نشان می‌دهی؟","تغییر روش برای نتیجه","پایبندی به روش خود"],
+["آیا ترجیح می‌دهی توانایی دیدن پیامدهای دور هر تصمیم را داشته باشی، یا شجاعت تصمیم گرفتن در ابهام را؟","پیش‌بینی پیامدها","شجاعت در ابهام"],
+["اگر بتوانی اشتباه شخص دیگری را پنهان کنی تا فرصت اصلاح داشته باشد، یا همان لحظه افشایش کنی، کدام را برمی‌گزینی؟","فرصت اصلاح خصوصی","شفافیت فوری"],
+["ترجیح می‌دهی در جهان ناعادلانه‌ای قدرت تغییر قوانین را داشته باشی، یا در جهانی عادلانه زندگی کنی که هیچ اختیاری در آن نداری؟","قدرت تغییر جهان","زندگی در عدالت آماده"],
+["در پایان، کدام برایت مهم‌تر است: اینکه انتخاب‌هایت قابل دفاع باشند، یا اینکه با تمام وجود حس کنی زندگی خودت را انتخاب کرده‌ای؟","قابل دفاع بودن انتخاب‌ها","مالک زندگی خود بودن"]
+];
+
+let index=0;
+let answers=[];
+let lang="fa";
+
+const translations={
 en:{
-tag:"Every choice reveals a secret about you",
-language:"Website language",font:"Choose font",question:"Question",next:"Next question →",
-result:"Your choices reveal",
-restart:"Start again",
+menu:"Menu",language:"Language",font:"Font",dilo:"I am DILO. You awakened the lamp. Your choices will not be easy.",question:"Question",of:"of",hint:"Choose one option to move on instantly.",done:"Your journey is complete",restart:"Start again",
 questions:[
-["If a painful truth could destroy someone's life, what would you do?","Tell the truth, despite the pain","Hide it to protect them"],
-["Would you give up a great dream to save someone?","Sacrifice my dream","Continue my own path"],
-["If you could change one decision from your past?","Correct my mistake","Accept the past unchanged"],
-["If everyone trusted you but you trusted nobody?","Gradually give others a chance","Rely only on myself"],
-["Freedom for yourself or safety for others?","Choose freedom","Choose their safety"]
-]},
-zh:{
-tag:"每个选择都揭示你的一面",language:"网站语言",font:"选择字体",question:"问题",next:"下一题 →",result:"你的选择揭示了",restart:"重新开始",
-questions:[
-["如果一个残酷的真相会毁掉某人的生活，你会怎么做？","说出真相","隐瞒真相保护对方"],
-["为了拯救一个人，你愿意放弃梦想吗？","放弃梦想","继续自己的道路"],
-["如果能改变过去的一个决定？","纠正错误","接受过去"],
-["如果所有人都信任你，而你不信任任何人？","慢慢给别人机会","只依靠自己"],
-["自己的自由还是他人的安全？","选择自由","选择安全"]
-]},
-hi:{
-tag:"हर चुनाव तुम्हारे बारे में कुछ बताता है",language:"वेबसाइट भाषा",font:"फ़ॉन्ट चुनें",question:"प्रश्न",next:"अगला प्रश्न →",result:"तुम्हारे चुनाव बताते हैं",restart:"फिर से शुरू करें",
-questions:[
-["अगर एक कड़वा सच किसी की ज़िंदगी बिगाड़ सकता है, तो क्या करोगे?","सच बताऊँगा","सच छिपाऊँगा"],
-["किसी को बचाने के लिए अपना बड़ा सपना छोड़ोगे?","सपना छोड़ दूँगा","अपना रास्ता चुनूँगा"],
-["अगर अतीत का एक फैसला बदल सकते?","गलती सुधारूँगा","अतीत स्वीकार करूँगा"],
-["अगर सब तुम पर भरोसा करें लेकिन तुम किसी पर नहीं?","दूसरों को मौका दूँगा","खुद पर भरोसा करूँगा"],
-["अपनी आज़ादी या दूसरों की सुरक्षा?","आज़ादी","सुरक्षा"]
-]},
-es:{
-tag:"Cada elección revela algo de ti",language:"Idioma del sitio",font:"Elegir fuente",question:"Pregunta",next:"Siguiente →",result:"Tus elecciones revelan",restart:"Volver a empezar",
-questions:[
-["Si una verdad dolorosa pudiera destruir una vida, ¿qué harías?","Decir la verdad","Ocultarla para proteger"],
-["¿Renunciarías a un gran sueño para salvar a alguien?","Sacrificar mi sueño","Seguir mi camino"],
-["¿Cambiarías una decisión de tu pasado?","Corregir el error","Aceptar el pasado"],
-["Si todos confiaran en ti pero tú no confiaras en nadie?","Dar oportunidades","Confiar solo en mí"],
-["¿Tu libertad o la seguridad de los demás?","Mi libertad","Su seguridad"]
-]},
-ar:{
-tag:"كل اختيار يكشف جانباً منك",language:"لغة الموقع",font:"اختر الخط",question:"السؤال",next:"السؤال التالي ←",result:"اختياراتك تكشف",restart:"ابدأ من جديد",
-questions:[
-["إذا كانت حقيقة مؤلمة قد تدمر حياة شخص، ماذا تفعل؟","أقول الحقيقة","أخفيها لحمايته"],
-["هل تتخلى عن حلم كبير لإنقاذ شخص؟","أضحي بحلمي","أتابع طريقي"],
-["هل تغير قراراً من ماضيك؟","أصحح الخطأ","أتقبل الماضي"],
-["إذا وثق بك الجميع ولم تثق بأحد؟","أمنح الآخرين فرصة","أعتمد على نفسي"],
-["حريتك أم سلامة الآخرين؟","أختار الحرية","أختار السلامة"]
-]},
-fr:{
-tag:"Chaque choix révèle une part de toi",language:"Langue du site",font:"Choisir la police",question:"Question",next:"Question suivante →",result:"Tes choix révèlent",restart:"Recommencer",
-questions:[
-["Si une vérité douloureuse pouvait détruire une vie, que ferais-tu ?","Dire la vérité","La cacher pour protéger"],
-["Abandonnerais-tu un grand rêve pour sauver quelqu'un ?","Sacrifier mon rêve","Suivre mon chemin"],
-["Changerais-tu une décision passée ?","Corriger mon erreur","Accepter le passé"],
-["Si tous te faisaient confiance mais pas toi ?","Donner une chance","Compter sur moi-même"],
-["Ta liberté ou la sécurité des autres ?","Ma liberté","Leur sécurité"]
-]},
-bn:{
-tag:"প্রতিটি পছন্দ তোমার কিছু দিক প্রকাশ করে",language:"ওয়েবসাইটের ভাষা",font:"ফন্ট নির্বাচন",question:"প্রশ্ন",next:"পরবর্তী প্রশ্ন →",result:"তোমার পছন্দ প্রকাশ করে",restart:"আবার শুরু",
-questions:[
-["একটি কঠিন সত্য কারও জীবন নষ্ট করতে পারে, তুমি কী করবে?","সত্য বলব","রক্ষা করতে লুকাব"],
-["কাউকে বাঁচাতে নিজের স্বপ্ন ছাড়বে?","স্বপ্ন ছাড়ব","নিজের পথে চলব"],
-["অতীতের একটি সিদ্ধান্ত বদলাতে পারলে?","ভুল সংশোধন করব","অতীত মেনে নেব"],
-["সবাই তোমাকে বিশ্বাস করে কিন্তু তুমি কাউকে করো না?","সুযোগ দেব","নিজের ওপর নির্ভর করব"],
-["নিজের স্বাধীনতা নাকি অন্যদের নিরাপত্তা?","স্বাধীনতা","নিরাপত্তা"]
-]},
-pt:{
-tag:"Cada escolha revela algo sobre você",language:"Idioma do site",font:"Escolher fonte",question:"Pergunta",next:"Próxima pergunta →",result:"Suas escolhas revelam",restart:"Recomeçar",
-questions:[
-["Se uma verdade dolorosa pudesse destruir uma vida, o que faria?","Dizer a verdade","Esconder para proteger"],
-["Desistiria de um grande sonho para salvar alguém?","Sacrificar meu sonho","Seguir meu caminho"],
-["Mudaria uma decisão do passado?","Corrigir meu erro","Aceitar o passado"],
-["Se todos confiassem em você, mas você em ninguém?","Dar uma chance","Confiar só em mim"],
-["Sua liberdade ou a segurança dos outros?","Minha liberdade","A segurança deles"]
-]},
-id:{
-tag:"Setiap pilihan mengungkap sesuatu tentangmu",language:"Bahasa situs",font:"Pilih font",question:"Pertanyaan",next:"Pertanyaan berikutnya →",result:"Pilihanmu mengungkap",restart:"Mulai lagi",
-questions:[
-["Jika kebenaran pahit dapat menghancurkan hidup seseorang, apa yang kamu lakukan?","Mengatakan kebenaran","Menyembunyikannya"],
-["Maukah kamu mengorbankan impian untuk menyelamatkan seseorang?","Mengorbankan impian","Melanjutkan jalanku"],
-["Jika bisa mengubah keputusan masa lalu?","Memperbaiki kesalahan","Menerima masa lalu"],
-["Jika semua percaya padamu tetapi kamu tidak percaya siapa pun?","Memberi kesempatan","Hanya mengandalkan diri"],
-["Kebebasanmu atau keselamatan orang lain?","Memilih kebebasan","Memilih keselamatan"]
+["If a truth could improve thousands of lives but ruin one innocent person's life, would you reveal it?","Yes, even with serious consequences","No, I would protect that person"],
+["Would you erase a major past mistake if it meant losing every lesson you learned from it?","Correct the past","Keep the lessons"],
+["Would you rather be loved for a good deed you never did, or disliked for telling a difficult truth?","Unfair popularity","Honesty, even in loneliness"],
+["If saving your future required breaking an important promise, what would you do?","Choose my future","Keep my promise"],
+["Would you read minds if nobody could ever trust you again?","Know hidden thoughts","Preserve trust"],
+["A perfectly logical decision your heart rejects, or an emotional decision that may change everything?","Certain logic","Risky emotion"],
+["Would you accept success if it depended on betraying someone who trusted you?","Accept success","Walk away"],
+["Know the answer to a great mystery and lose your peace, or remain peacefully unaware?","Know the truth","Keep my peace"],
+["Would you stop time if each use erased part of your memories?","Stop time","Keep my memories"],
+["Would you know your future exactly if you could no longer change it?","Know the future","Keep freedom of choice"],
+["Justice through forgiving a wrongdoer while the victim's rights are overlooked, or no forgiveness?","Second chance","Prioritize the victim"],
+["Be the only person who knows the truth, or join a group comforted by a lie?","Alone with truth","Together in comfort"],
+["Would you make a decision everyone calls cruel if it prevented a disaster?","Accept responsibility","Avoid that decision"],
+["A long predictable life, or a shorter life full of unknown choices?","Stability","The unknown"],
+["Would you hide a truth from someone you love if it affects other people's fate?","Protect the relationship","Tell the truth"],
+["An extraordinary talent nobody believes in, or an ordinary talent everyone admires?","Unknown real talent","Public admiration"],
+["Save one person from great suffering or help a hundred others instead?","Save one person","Help more people"],
+["Would you give up a personal dream for years to reach a valuable goal?","Sacrifice for the goal","Keep my own dream"],
+["Change other people's opinions, or never be influenced by their opinions?","Persuasion","Independent thought"],
+["Would you tell a painful truth to save an important relationship at the worst possible time?","Tell it now","Wait for the right time"],
+["Complete freedom without safety, or complete safety without freedom?","Freedom with risk","Safety with limits"],
+["Have your mistake recorded forever but make amends, or hide it and never make amends?","Admit and repair","Keep it hidden"],
+["Reduce inequality or increase people's freedom to choose?","Reduce inequality","Increase individual freedom"],
+["A truth that takes away hope, or hope that is not based on truth?","Truth without hope","Hope without certainty"],
+["Give up your rights to preserve peace?","Compromise for peace","Stand up for my rights"],
+["Be known exactly as you are, or have others believe in a better version of you?","Be truly known","Ideal image"],
+["A once-in-a-lifetime guaranteed success that changes your values: accept?","Take the opportunity","Keep my values"],
+["A life full of experiences and failures, or a calm life inside your comfort zone?","Experience and risk","Peace and safety"],
+["Take another person's suffering onto yourself to save them?","Carry their burden","Keep my strength"],
+["Act quickly with incomplete information, or delay and risk losing the chance?","Act quickly","Investigate more"],
+["Defend a friend when all evidence is against them but your intuition says they are innocent?","Trust intuition and friendship","Follow the evidence"],
+["Start again from zero, or continue your current path without getting tired?","Start again","Keep going"],
+["Stay silent if collective success requires your contribution to go unrecognized?","Stay silent for the group","Claim my credit"],
+["Remember every mistake to learn from it, or forget painful memories?","Learn from everything","Let go"],
+["Intervene to prevent another person's mistake if it limits their freedom?","Intervene","Respect their choice"],
+["A complex truth few understand, or a simple incomplete explanation everyone accepts?","Accuracy and complexity","Simplicity and acceptance"],
+["Lose an important position to remain loyal to your principles?","Keep my principles","Keep my position"],
+["Always have a chance to make amends, or never make a major mistake?","A chance to repair","Never make a major mistake"],
+["See the outcome of a choice even if you cannot change it?","See the outcome","Choose without knowing"],
+["Take final responsibility in a crisis, or share responsibility with a group?","Individual responsibility","Shared responsibility"],
+["Forgive someone for your own peace even if they never take responsibility?","Forgive for peace","Wait for accountability"],
+["Pursue one big dream with a chance of failure, or several small likely successes?","One big dream","Safer goals"],
+["Keep your memories, or keep the ability to make new ones?","Keep the past","Make new memories"],
+["Speak against injustice at a heavy personal cost, or stay silent?","Speak up","Stay silent"],
+["Have others trust your decisions, or know every reason behind them?","Trust","Full transparency"],
+["Change your preferred method to achieve a shared goal?","Change for the result","Keep my method"],
+["See the distant consequences of every decision, or have courage to decide in uncertainty?","Predict consequences","Courage in uncertainty"],
+["Hide another person's mistake to give them time to improve, or reveal it immediately?","Private chance to improve","Immediate transparency"],
+["Change unfair laws yourself, or live in a fair world where you have no control?","Power to change the world","Live with ready-made justice"],
+["What matters more: choices you can defend, or feeling that you truly chose your own life?","Defensible choices","Owning my life"]
 ]}
 };
 
-const profiles = [
- {name:"قلبی وفادار",en:"The Loyal Heart",icon:"❤️",
- desc:"انتخاب‌هایت نشان می‌دهد که پیوندهای انسانی و وفاداری برایت اهمیت زیادی دارند. معمولاً تأثیر تصمیم‌هایت بر دیگران را جدی می‌گیری.",
- strength:"نقطه قوت احتمالی: همدلی و تعهد.",
- challenge:"چالش احتمالی: گاهی نیازهای خودت را هم در نظر بگیر."},
- {name:"ذهن تحلیل‌گر",en:"The Thoughtful Strategist",icon:"🧠",
- desc:"به نظر می‌رسد پیش از تصمیم‌گیری، پیامدها را بررسی می‌کنی و دوست داری انتخاب‌هایت بر پایه فکر و منطق باشند.",
- strength:"نقطه قوت احتمالی: سنجیده‌بودن و بررسی جوانب.",
- challenge:"چالش احتمالی: مراقب باش بیش از حد در تصمیم‌ها گرفتار نشوی."},
- {name:"روح آزاد",en:"The Independent Spirit",icon:"🦅",
- desc:"انتخاب‌هایت نشانه اهمیت استقلال و حق انتخاب شخصی است. دوست داری مسیر خودت را بسازی و مسئولیت آن را بپذیری.",
- strength:"نقطه قوت احتمالی: استقلال و ابتکار.",
- challenge:"چالش احتمالی: گاهی همکاری و کمک گرفتن هم ارزشمند است."},
- {name:"جست‌وجوگر حقیقت",en:"The Truth Seeker",icon:"🔍",
- desc:"به نظر می‌رسد شفافیت و روبه‌رو شدن با واقعیت برایت اهمیت دارد؛ حتی وقتی انتخاب آسانی نیست.",
- strength:"نقطه قوت احتمالی: صداقت و شجاعت فکری.",
- challenge:"چالش احتمالی: در کنار حقیقت، احساسات دیگران را نیز ببین."},
- {name:"نگهبان تعادل",en:"The Balanced Guardian",icon:"⚖️",
- desc:"انتخاب‌هایت ترکیبی از ملاحظه دیگران و توجه به مسیر شخصی خودت را نشان می‌دهد. احتمالاً به دنبال راهی هستی که پیامدها را متعادل کند.",
- strength:"نقطه قوت احتمالی: انعطاف و توجه به چند دیدگاه.",
- challenge:"چالش احتمالی: در موقعیت‌های سخت، اولویت اصلی‌ات را مشخص کن."}
-];
-
-let lang = localStorage.getItem("dilex_lang") || "fa";
-let current = 0;
-let answers = [];
-let chosen = null;
+const languages=["fa","en","zh","hi","es","ar","fr","bn","pt","id"];
+const names={fa:"فارسی",en:"English",zh:"中文",hi:"हिन्दी",es:"Español",ar:"العربية",fr:"Français",bn:"বাংলা",pt:"Português",id:"Indonesia"};
+const ui={
+fa:{menu:"منو",language:"زبان",font:"فونت",dilo:"من DILO هستم؛ چراغ را بیدار کردی. انتخاب‌هایت آسان نخواهند بود...",question:"سؤال",of:"از",hint:"یکی را انتخاب کن؛ بلافاصله سؤال بعدی نمایش داده می‌شود.",done:"سفر انتخاب‌ها تمام شد",restart:"شروع دوباره"},
+en:translations.en
+};
 
 function toggleMenu(){
- document.getElementById("menu").classList.toggle("open");
+document.getElementById("settings").classList.toggle("show");
 }
-function changeFont(font){
- document.body.style.fontFamily = "'" + font + "', sans-serif";
- localStorage.setItem("dilex_font",font);
+function currentUI(){
+return ui[lang]||ui.en;
 }
-function changeLanguage(value){
- lang=value;
- localStorage.setItem("dilex_lang",value);
- document.documentElement.lang=value;
- document.documentElement.dir=["fa","ar"].includes(value)?"rtl":"ltr";
- render();
+function applyLanguage(){
+lang=document.getElementById("language").value;
+localStorage.setItem("dilex-language",lang);
+render();
+}
+function applyFont(){
+const f=document.getElementById("font").value;
+document.body.style.fontFamily='"'+f+'",Arial,sans-serif';
+localStorage.setItem("dilex-font",f);
 }
 function render(){
- const t=translations[lang];
- document.getElementById("tagline").textContent=t.tag;
- document.getElementById("languageLabel").textContent=t.language;
- document.getElementById("fontLabel").textContent=t.font;
- document.getElementById("next").textContent=t.next;
- document.getElementById("restartText").textContent=t.restart;
- document.getElementById("resultTitle").textContent=t.result;
- document.getElementById("counter").textContent=t.question+" "+(current+1)+" / "+t.questions.length;
- document.getElementById("question").textContent=t.questions[current][0];
- document.getElementById("progress").style.width=(current/t.questions.length*100)+"%";
- const box=document.getElementById("options");
- box.innerHTML="";
- t.questions[current].slice(1).forEach((answer,index)=>{
-   const button=document.createElement("button");
-   button.className="option";
-   button.textContent=answer;
-   button.onclick=()=>selectAnswer(index,button);
-   box.appendChild(button);
- });
- document.getElementById("next").style.display="none";
+const u=currentUI();
+document.documentElement.lang=lang;
+document.documentElement.dir=["fa","ar"].includes(lang)?"rtl":"ltr";
+document.getElementById("menuText").textContent=u.menu;
+document.getElementById("languageLabel").textContent=u.language;
+document.getElementById("fontLabel").textContent=u.font;
+document.getElementById("dilo").textContent=u.dilo;
+document.getElementById("hint").textContent=u.hint;
+document.getElementById("counter").textContent=u.question+" "+(index+1)+" "+u.of+" 50";
+document.getElementById("bar").style.width=(index/50*100)+"%";
+let q=questions[index];
+if(lang==="en" && u.questions) q=u.questions[index];
+document.getElementById("question").textContent=q[0];
+document.getElementById("a").textContent=q[1];
+document.getElementById("b").textContent=q[2];
+document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("result").classList.add("hidden");
 }
-function selectAnswer(index,button){
- if(chosen!==null)return;
- chosen=index;
- answers.push(index);
- document.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
- button.classList.add("selected");
- document.getElementById("next").style.display="block";
+function choose(n){
+answers.push(n);
+index++;
+if(index<questions.length){
+render();
+}else{
+finish();
 }
-function nextQuestion(){
- if(chosen===null)return;
- current++;
- chosen=null;
- if(current>=translations[lang].questions.length){
-   showResult();
- } else render();
 }
-function showResult(){
- document.getElementById("game").style.display="none";
- const result=document.getElementById("result");
- result.style.display="block";
- const score=[0,0,0,0,0];
- // Each answer adds points to a personality dimension.
- const dimensions=[
-  [0,3], [0,2], [1,2], [0,1], [2,0]
- ];
- answers.forEach((a,i)=>{
-   score[dimensions[i][a]]++;
- });
- let best=score.indexOf(Math.max(...score));
- const p=profiles[best];
- const isEnglish=lang==="en";
- document.getElementById("resultName").textContent=p.icon+" "+(isEnglish?p.en:p.name);
- document.getElementById("resultDescription").textContent=p.desc;
- document.getElementById("resultStrength").textContent=p.strength;
- document.getElementById("resultChallenge").textContent=p.challenge;
- document.querySelector(".result-icon").textContent=p.icon;
- document.getElementById("progress").style.width="100%";
+function finish(){
+document.getElementById("quiz").classList.add("hidden");
+document.getElementById("result").classList.remove("hidden");
+document.getElementById("bar").style.width="100%";
+let first=answers.filter(x=>x===0).length;
+let second=answers.filter(x=>x===1).length;
+let title;
+let body;
+if(first>second){
+title="معمارِ تصمیم‌ها";
+body="در انتخاب‌هایت بیشتر به مسیر نخست گرایش داشتی. به نظر می‌رسد در موقعیت‌های دشوار، اصول و اقدام مستقیم برایت اهمیت زیادی دارند. این نتیجه فقط بازتاب همین پاسخ‌هاست.";
+}else if(second>first){
+title="نگهبانِ توازن";
+body="در انتخاب‌هایت بیشتر به مسیر دوم گرایش داشتی. احتمالاً پیش از تصمیم، پیامدها و جنبه‌های پنهان را می‌سنجی و به حفظ تعادل اهمیت می‌دهی. این نتیجه فقط بازتاب همین پاسخ‌هاست.";
+}else{
+title="اندیشمندِ دو سویه";
+body="انتخاب‌هایت میان دو مسیر تقریباً متعادل بود. احتمالاً بسته به شرایط، از چند زاویه به مسائل نگاه می‌کنی. این نتیجه فقط بازتاب همین پاسخ‌هاست.";
+}
+document.getElementById("resultTitle").textContent=title;
+document.getElementById("resultBody").textContent=body+" تحلیل سرگرمی و خوداندیشی است، نه ارزیابی علمی شخصیت.";
 }
 function restart(){
- current=0;answers=[];chosen=null;
- document.getElementById("game").style.display="block";
- document.getElementById("result").style.display="none";
- render();
+index=0;
+answers=[];
+render();
 }
-document.getElementById("language").value=lang;
-const savedFont=localStorage.getItem("dilex_font")||"Vazirmatn";
+document.getElementById("language").addEventListener("change",applyLanguage);
+document.getElementById("font").addEventListener("change",applyFont);
+document.getElementById("a").addEventListener("click",()=>choose(0));
+document.getElementById("b").addEventListener("click",()=>choose(1));
+
+let savedLang=localStorage.getItem("dilex-language");
+if(savedLang && languages.includes(savedLang)){
+document.getElementById("language").value=savedLang;
+lang=savedLang;
+}
+let savedFont=localStorage.getItem("dilex-font");
+if(savedFont){
 document.getElementById("font").value=savedFont;
-changeFont(savedFont);
+applyFont();
+}
 render();
 </script>
 </body>
