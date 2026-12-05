@@ -3,261 +3,252 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DILEX | دو انتخاب، یک تصمیم</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DILEX | انتخاب غیرممکن</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
 
-:root {
-  --red:#9e2639;
-  --gold:#c49a43;
-  --cream:#fffaf0;
-  --ink:#302b2a;
+:root{
+ --red:#98283b;
+ --gold:#c69b42;
+ --cream:#fffaf1;
+ --dark:#33251f;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Vazirmatn,sans-serif;
- background:var(--cream);
- color:var(--ink);
- min-height:100vh;
+ margin:0;background:radial-gradient(ellipse at top,#fff 0%,#fff8e9 65%,#f6e8d1 100%);
+ color:var(--dark);font-family:Vazirmatn,sans-serif;
+ min-height:100vh;overflow-x:hidden;
 }
 header{
  display:flex;justify-content:space-between;align-items:center;
- padding:18px 7%;border-bottom:1px solid #eadfc8;
- background:#fffdf8;
+ padding:17px 7%;background:#fffdf8eF;
+ border-bottom:1px solid #e8d7b5;
 }
-.logo{font-size:27px;font-weight:800;color:var(--red);letter-spacing:2px}
+.logo{font-size:29px;font-weight:800;color:var(--red);letter-spacing:3px}
 .logo span{color:var(--gold)}
-header small{color:#8a7762}
-main{max-width:850px;margin:35px auto;padding:15px;text-align:center}
-.mascot{
- margin:10px auto 20px;
- width:150px;height:150px;border-radius:50%;
- background:linear-gradient(145deg,#fff,#f3e4c5);
- border:3px solid var(--gold);
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;box-shadow:0 8px 25px #c49a4330;
+.tag{font-size:12px;color:#917b5b}
+main{max-width:850px;margin:25px auto;padding:15px;text-align:center}
+h1{font-size:30px;color:var(--red);margin:8px 0}
+.intro{color:#8d7961;font-size:14px}
+.magic-stage{
+ height:300px;position:relative;display:flex;
+ justify-content:center;align-items:center;margin:0 auto 5px;
 }
-.genie{font-size:75px;line-height:1.1}
-.lamp{font-size:28px}
-h1{font-size:29px;color:var(--red);margin:10px 0}
-.subtitle{color:#887966;margin-bottom:24px}
+.glow{
+ position:absolute;width:240px;height:180px;
+ background:#e5b84c55;filter:blur(45px);border-radius:50%;
+ animation:pulse 3s infinite alternate;
+}
+@keyframes pulse{to{transform:scale(1.25);opacity:.65}}
+.smoke{
+ position:absolute;bottom:90px;width:95px;height:155px;
+ border-radius:50%;background:linear-gradient(90deg,#d7b87800,#d9b66b55,#fff4d6aa,#d7b87800);
+ filter:blur(13px);animation:smoke 4s ease-in-out infinite;
+}
+.smoke.one{transform:translate(-35px,-15px) rotate(20deg)}
+.smoke.two{transform:translate(35px,-25px) rotate(-20deg);animation-delay:1s}
+.smoke.three{transform:translate(0,-65px) scale(.7);animation-delay:2s}
+@keyframes smoke{
+ 0%{opacity:.2;translate:0 25px;scale:.7}
+ 50%{opacity:.8}
+ 100%{opacity:0;translate:0 -90px;scale:1.4}
+}
+.genie{
+ position:absolute;top:4px;font-size:116px;
+ filter:drop-shadow(0 8px 12px #a76c2b55);
+ animation:float 3s ease-in-out infinite;
+ z-index:2;
+}
+@keyframes float{50%{transform:translateY(-12px)}}
+.lamp{
+ position:absolute;bottom:8px;font-size:130px;z-index:3;
+ filter:drop-shadow(0 12px 12px #a66d1c55);
+ animation:lampglow 3s infinite alternate;
+}
+@keyframes lampglow{to{filter:drop-shadow(0 0 25px #e8b943)}}
 .speech{
- background:white;border:1px solid #ead9b4;border-radius:18px;
- padding:20px;margin:18px auto;max-width:650px;
- box-shadow:0 5px 20px #5d442010;
+ max-width:650px;margin:0 auto 18px;background:white;
+ border:1px solid #e4c98f;border-radius:20px;padding:20px;
+ box-shadow:0 8px 25px #684b1710;position:relative;
 }
-.speech strong{color:var(--gold)}
-.question{font-size:21px;font-weight:700;line-height:1.9;margin:10px 0}
-.progress{height:7px;background:#eee3d0;border-radius:20px;overflow:hidden;margin:20px 0}
-.progress div{height:100%;background:var(--gold);transition:.3s}
-.options{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.speech:before{
+ content:"";position:absolute;top:-9px;right:50%;
+ width:16px;height:16px;background:white;
+ border-top:1px solid #e4c98f;border-right:1px solid #e4c98f;
+ transform:translateX(50%) rotate(-45deg);
+}
+.speech small{color:var(--gold);font-weight:700}
+.question{font-size:21px;font-weight:800;line-height:2;margin:8px 0 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
 .option{
- background:white;border:2px solid #e9dcc3;border-radius:16px;
- padding:22px 12px;font:inherit;font-size:17px;font-weight:700;
- cursor:pointer;transition:.2s;color:var(--ink);min-height:95px;
+ border:2px solid #e8d8b8;background:#fff;
+ border-radius:17px;padding:20px 13px;min-height:105px;
+ font-family:inherit;font-size:17px;font-weight:700;
+ color:var(--dark);cursor:pointer;transition:.2s;
+ box-shadow:0 5px 15px #5a35100a;
 }
-.option:hover{border-color:var(--gold);transform:translateY(-3px)}
+.option:hover{border-color:var(--gold);transform:translateY(-4px);background:#fffaf0}
+.option.chosen{
+ background:var(--red);color:white;border-color:var(--red);
+ box-shadow:0 7px 20px #98283b35;
+}
 .option:disabled{cursor:default;transform:none}
-.option.selected{background:#f8ebcf;border-color:var(--gold)}
-.option.other{opacity:.75}
-.results{
- background:#fff;border:1px solid #eadfc8;border-radius:16px;
- padding:18px;margin:20px 0;text-align:right;display:none
-}
-.result-line{display:flex;justify-content:space-between;margin:10px 0}
-.bar{height:12px;background:#eee8dc;border-radius:20px;overflow:hidden}
-.bar div{height:100%;background:var(--red);border-radius:20px}
-.bar.gold div{background:var(--gold)}
-.total{text-align:center;color:#887966;margin-top:15px;font-size:14px}
 .next{
- background:var(--red);color:white;border:0;border-radius:12px;
- padding:14px 35px;font:inherit;font-weight:700;cursor:pointer;
- margin:10px;display:none
+ display:none;background:var(--red);color:white;border:0;
+ border-radius:12px;padding:14px 35px;font:inherit;
+ font-weight:700;cursor:pointer;margin:12px;
 }
-.next:hover{background:#741b2b}
-.category{color:var(--gold);font-size:13px;font-weight:700}
-.counter{color:#99866c;font-size:13px;margin-top:15px}
-.note{font-size:12px;color:#9b8b78;margin:28px auto;line-height:2;max-width:600px}
-footer{text-align:center;padding:25px;color:#9a8871;font-size:13px}
-@media(max-width:560px){
- header{padding:15px 5%}
- .options{grid-template-columns:1fr;gap:10px}
- .option{min-height:70px}
+.next:hover{background:#721b2b}
+.counter{color:#987e55;font-size:13px;margin:12px}
+.progress{height:6px;background:#eadfc9;border-radius:20px;overflow:hidden;margin:20px 0}
+.progress div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:.3s}
+footer{padding:25px;text-align:center;color:#9a8567;font-size:12px}
+@media(max-width:600px){
+ header{padding:14px 5%}
+ h1{font-size:24px}
+ .magic-stage{height:260px}
+ .genie{font-size:100px}
+ .lamp{font-size:115px}
+ .options{grid-template-columns:1fr}
+ .option{min-height:75px}
  .question{font-size:18px}
- h1{font-size:25px}
 }
 </style>
 </head>
 <body>
 <header>
  <div class="logo">DILE<span>X</span></div>
- <small>One Question. Two Choices.</small>
+ <div class="tag">ONE QUESTION. TWO CHOICES.</div>
 </header>
 
 <main>
- <div class="mascot">
+ <div class="magic-stage">
+  <div class="glow"></div>
+  <div class="smoke one"></div>
+  <div class="smoke two"></div>
+  <div class="smoke three"></div>
   <div class="genie">🧞</div>
   <div class="lamp">🪔</div>
  </div>
- <h1>به دنیای انتخاب‌ها خوش آمدید!</h1>
- <div class="subtitle">DILO یک سؤال دارد؛ شما کدام را انتخاب می‌کنید؟</div>
+
+ <h1>جرئت انتخاب داری؟</h1>
+ <p class="intro">DILO دوراهی‌هایی دارد که شاید هیچ پاسخ آسانی نداشته باشند.</p>
 
  <div class="speech">
-  <strong id="category">زندگی و جهان</strong>
-  <div class="question" id="question">در حال آماده‌سازی سؤال...</div>
+  <small id="category">دوراهی شمارهٔ ۱</small>
+  <div class="question" id="question"></div>
  </div>
 
- <div class="progress"><div id="progress" style="width:2%"></div></div>
+ <div class="progress"><div id="progress"></div></div>
+
  <div class="options">
-  <button class="option" id="a" onclick="vote(0)"></button>
-  <button class="option" id="b" onclick="vote(1)"></button>
+  <button class="option" id="optionA" onclick="choose(0)"></button>
+  <button class="option" id="optionB" onclick="choose(1)"></button>
  </div>
 
- <div class="results" id="results">
-  <strong>نتیجهٔ رأی‌ها</strong>
-  <div class="result-line"><span id="labelA"></span><b id="percentA">۰٪</b></div>
-  <div class="bar"><div id="barA" style="width:0%"></div></div>
-  <div class="result-line"><span id="labelB"></span><b id="percentB">۰٪</b></div>
-  <div class="bar gold"><div id="barB" style="width:0%"></div></div>
-  <div class="total" id="total"></div>
- </div>
-
- <button class="next" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
+ <button class="next" id="next" onclick="nextQuestion()">دوراهی بعدی ←</button>
  <div class="counter" id="counter"></div>
- <p class="note">
-  در این نسخه، آمار فقط بر اساس رأی‌های ثبت‌شده در همین مرورگر است.
-  برای نمایش نتایج واقعی و مشترک میان تمام کاربران، باید پایگاه داده به سایت متصل شود.
- </p>
 </main>
-<footer>© DILEX — انتخاب شما اهمیت دارد.</footer>
+
+<footer>© DILEX — بعضی انتخاب‌ها آسان نیستند.</footer>
 
 <script>
 const questions = [
-["احساسی و روابط","همیشه حقیقت را بشنوید، حتی اگر ناراحت‌کننده باشد؟","همیشه آرامش داشته باشید، حتی اگر همهٔ حقیقت را ندانید؟"],
-["احساسی و روابط","دوستی عمیق با یک نفر داشته باشید؟","دوستان زیادی داشته باشید، اما رابطه‌ها سطحی باشند؟"],
-["احساسی و روابط","بتوانید احساسات دیگران را درک کنید؟","بتوانید افکار دیگران را بخوانید؟"],
-["احساسی و روابط","یک بار دیگر با فردی از گذشته دیدار کنید؟","با فردی از آینده آشنا شوید؟"],
-["احساسی و روابط","همیشه مورد احترام باشید؟","همیشه مورد علاقهٔ دیگران باشید؟"],
-["احساسی و روابط","ببخشید و رابطه‌ای را حفظ کنید؟","از رابطه‌ای آسیب‌زا برای همیشه فاصله بگیرید؟"],
-["احساسی و روابط","یک دوست کاملاً صادق داشته باشید؟","یک دوست همیشه وفادار داشته باشید؟"],
-["احساسی و روابط","بتوانید خاطره‌ای تلخ را فراموش کنید؟","بتوانید خاطره‌ای زیبا را دوباره تجربه کنید؟"],
-["احساسی و روابط","همیشه حرف درست را در زمان مناسب بزنید؟","همیشه سکوت درست را انتخاب کنید؟"],
-["احساسی و روابط","زندگی آرامی در کنار نزدیکان داشته باشید؟","زندگی پرماجرایی با افراد جدید تجربه کنید؟"],
+["حقیقت و اخلاق","تنها کسی را که دوستش داری از یک حقیقت تلخ محافظت کنی، یا حقیقت را بگویی و احتمال از دست دادنش را بپذیری؟","حقیقت را بگویم","از او محافظت کنم"],
+["حقیقت و اخلاق","یک بی‌گناه را از اتهامی ناعادلانه نجات بدهی، اما خودت به‌اشتباه متهم شوی؛ یا سکوت کنی و زندگی‌ات بدون دردسر ادامه یابد؟","از بی‌گناه دفاع کنم","برای حفظ خودم سکوت کنم"],
+["حقیقت و اخلاق","به موفقیتی بزرگ برسی، در حالی که بدانی شخص دیگری به‌ناحق فرصت آن را از دست داده؛ یا از موفقیت خودت صرف‌نظر کنی؟","موفقیت را بپذیرم","از آن صرف‌نظر کنم"],
+["حقیقت و اخلاق","همهٔ مردم حقیقتی را بدانند که نظم جامعه را به هم می‌زند، یا حقیقت پنهان بماند تا آرامش عمومی حفظ شود؟","حقیقت آشکار شود","آرامش حفظ شود"],
+["حقیقت و اخلاق","اشتباه بزرگی را که سال‌ها پنهان کرده‌ای اعتراف کنی و اعتماد دیگران را از دست بدهی، یا آن را برای همیشه مخفی نگه داری؟","اعتراف کنم","پنهان نگه دارم"],
+["حقیقت و اخلاق","برای اجرای عدالت، قانون ناعادلانه‌ای را زیر پا بگذاری، یا قانون را رعایت کنی و شاهد بی‌عدالتی بمانی؟","عدالت را انتخاب کنم","قانون را رعایت کنم"],
+["حقیقت و اخلاق","یک حقیقت مهم را دربارهٔ خودت به همه بگویی، یا اجازه بدهی مردم تا پایان عمر درباره‌ات تصور اشتباهی داشته باشند؟","حقیقت را بگویم","تصور اشتباه را بپذیرم"],
+["حقیقت و اخلاق","به کسی فرصت دوباره بدهی که قبلاً اعتماد تو را شکسته، یا برای همیشه راه بازگشت را ببندی؟","فرصت دوباره بدهم","راه بازگشت را ببندم"],
+["حقیقت و اخلاق","به هدفی بزرگ برسی اما هیچ‌کس از تلاش‌هایت باخبر نشود، یا به هدفی کوچک برسی و همه تو را تحسین کنند؟","موفقیت بی‌نام‌ونشان","تحسین عمومی"],
+["حقیقت و اخلاق","بین وفاداری به دوست قدیمی و دفاع از فردی که دوستت به او آسیب زده، یکی را انتخاب کنی؟","وفاداری به دوست","دفاع از فرد آسیب‌دیده"],
 
-["پول و قدرت","ثروت زیادی داشته باشید، اما وقت آزاد کمی؟","وقت آزاد زیادی داشته باشید، اما درآمد معمولی؟"],
-["پول و قدرت","یک کسب‌وکار موفق بسازید؟","در یک شغل مورد علاقه به موفقیت برسید؟"],
-["پول و قدرت","قدرت تصمیم‌گیری برای یک شهر را داشته باشید؟","ثروت کافی برای کمک به یک شهر را داشته باشید؟"],
-["پول و قدرت","همهٔ وسایل مورد نیازتان رایگان باشند؟","تمام سفرهایتان رایگان باشند؟"],
-["پول و قدرت","در سن کم به موفقیت بزرگ برسید؟","در سن بالاتر به موفقیتی پایدار برسید؟"],
-["پول و قدرت","یک سال بدون کار زندگی کنید؟","یک سال در شغل رؤیایی خود کار کنید؟"],
-["پول و قدرت","بهترین خانهٔ شهر را داشته باشید؟","بتوانید هر سال به هر کشوری سفر کنید؟"],
-["پول و قدرت","درآمد بسیار بالا با مسئولیت زیاد داشته باشید؟","درآمد متوسط با مسئولیت کم داشته باشید؟"],
-["پول و قدرت","بتوانید یک شرکت بزرگ تأسیس کنید؟","بتوانید یک مدرسهٔ بزرگ و رایگان بسازید؟"],
-["پول و قدرت","همیشه بهترین فرصت‌ها را بشناسید؟","همیشه بهترین زمان تصمیم‌گیری را تشخیص دهید؟"],
+["زمان و زندگی","تمام خاطرات گذشته‌ات را حفظ کنی اما نتوانی هیچ خاطرهٔ تازه‌ای بسازی، یا همهٔ گذشته را فراموش کنی و از نو شروع کنی؟","حفظ تمام گذشته","شروع از صفر"],
+["زمان و زندگی","بدانی دقیقاً چه زمانی به مهم‌ترین هدف زندگی‌ات می‌رسی، یا هرگز از نتیجه مطمئن نباشی اما آزادانه زندگی کنی؟","دانستن زمان موفقیت","زندگی بدون اطلاع از نتیجه"],
+["زمان و زندگی","یک فرصت فوق‌العاده داشته باشی که فقط یک بار می‌توانی انتخابش کنی، یا فرصت‌های کوچک فراوانی داشته باشی که هیچ‌کدام تضمینی نیستند؟","یک فرصت بزرگ","فرصت‌های متعدد"],
+["زمان و زندگی","تمام عمر در یک مکان محبوب زندگی کنی، یا هر پنج سال به اجبار به کشوری کاملاً جدید نقل مکان کنی؟","یک مکان برای همیشه","زندگی در کشورهای مختلف"],
+["زمان و زندگی","بتوانی یک تصمیم گذشته را تغییر دهی اما تمام اتفاقات پس از آن هم تغییر کنند، یا گذشته را دست‌نخورده نگه داری؟","تغییر گذشته","پذیرش گذشته"],
+["زمان و زندگی","یک عمر طولانی با روزهای معمولی داشته باشی، یا عمر کوتاه‌تری با تجربه‌هایی فوق‌العاده و فراموش‌نشدنی؟","عمر طولانی و معمولی","عمر کوتاه و پربار"],
+["زمان و زندگی","بدانی کدام انتخاب در آینده تو را خوشحال می‌کند، اما نتوانی دلیلش را بفهمی؛ یا آزادانه انتخاب کنی و نتیجه نامعلوم باشد؟","دانستن نتیجه","آزادی انتخاب"],
+["زمان و زندگی","بتوانی فقط یک روز از زندگی‌ات را دوباره تجربه کنی، اما هیچ تغییری در آن ندهی؛ یا آن روز را برای همیشه فراموش کنی؟","تجربهٔ دوباره","فراموشی کامل"],
+["زمان و زندگی","تمام دنیا را ببینی اما هیچ‌جا احساس تعلق نداشته باشی، یا هرگز سفر نکنی اما در یک مکان احساس آرامش کنی؟","دیدن تمام دنیا","داشتن یک خانهٔ همیشگی"],
+["زمان و زندگی","از آیندهٔ خودت مطمئن باشی اما نتوانی آن را تغییر دهی، یا آینده نامعلوم باشد اما امکان تغییر همه‌چیز را داشته باشی؟","آیندهٔ قطعی","آیندهٔ نامعلوم و آزاد"],
 
-["ذهن و تصمیم‌گیری","حافظه‌ای کاملاً دقیق داشته باشید؟","قدرت یادگیری هر مهارتی را در زمان کوتاه داشته باشید؟"],
-["ذهن و تصمیم‌گیری","پاسخ یک پرسش علمی حل‌نشده را بدانید؟","پاسخ یک پرسش تاریخی حل‌نشده را بدانید؟"],
-["ذهن و تصمیم‌گیری","بتوانید آیندهٔ خود را ببینید؟","بتوانید گذشتهٔ خود را دوباره مشاهده کنید؟"],
-["ذهن و تصمیم‌گیری","در هر بحثی بهترین استدلال را پیدا کنید؟","در هر مسئله‌ای بهترین راه‌حل را پیدا کنید؟"],
-["ذهن و تصمیم‌گیری","هر زبانی را به‌سرعت یاد بگیرید؟","هر ساز موسیقی را به‌خوبی بنوازید؟"],
-["ذهن و تصمیم‌گیری","هرگز اشتباه محاسباتی نکنید؟","هرگز نام و چهرهٔ افراد را فراموش نکنید؟"],
-["ذهن و تصمیم‌گیری","بتوانید خواب‌های خود را کنترل کنید؟","بتوانید تمرکز خود را کاملاً مدیریت کنید؟"],
-["ذهن و تصمیم‌گیری","همیشه تصمیم‌های سریع و درست بگیرید؟","برای هر تصمیم زمان کافی داشته باشید؟"],
-["ذهن و تصمیم‌گیری","یک کتابخانه با تمام دانش جهان داشته باشید؟","یک معلم داشته باشید که هر موضوعی را به شما بیاموزد؟"],
-["ذهن و تصمیم‌گیری","بتوانید هر مسئله‌ای را تجزیه‌وتحلیل کنید؟","بتوانید برای هر مسئله‌ای ایده‌ای خلاقانه پیدا کنید؟"],
+["روابط و اعتماد","کسی تو را کاملاً بشناسد اما همیشه با تو مخالف باشد، یا کسی همیشه موافقت کند اما هرگز تو را واقعاً نشناسد؟","شناخته‌شدن واقعی","موافقت همیشگی"],
+["روابط و اعتماد","از کسی که به تو اعتماد کامل دارد یک حقیقت مهم را پنهان کنی، یا آن را بگویی و رابطه‌تان برای همیشه تغییر کند؟","پنهان‌کاری","صداقت با پیامدهایش"],
+["روابط و اعتماد","دوستی داشته باشی که در سختی‌ها کنارت باشد اما موفقیتت را تحمل نکند، یا دوستی که از موفقیتت خوشحال شود اما هنگام سختی غایب باشد؟","حضور در سختی","شادی در موفقیت"],
+["روابط و اعتماد","کسی تو را به خاطر چیزی که واقعاً هستی دوست داشته باشد، یا به خاطر شخصیتی که آرزو داری روزی به آن تبدیل شوی؟","پذیرفته‌شدن امروز","دوست داشته‌شدن برای آینده"],
+["روابط و اعتماد","یک رابطهٔ ارزشمند را حفظ کنی اما بخشی از خواسته‌هایت را کنار بگذاری، یا خواسته‌هایت را دنبال کنی و آن رابطه را از دست بدهی؟","حفظ رابطه","دنبال‌کردن خواسته‌ها"],
+["روابط و اعتماد","همیشه بتوانی نیت واقعی دیگران را بفهمی، اما آن‌ها نیز نیت تو را بدانند؛ یا هیچ‌وقت از نیت کسی مطمئن نباشی؟","آگاهی دوطرفه","حفظ ناشناختگی"],
+["روابط و اعتماد","کسی اشتباه تو را ببخشد اما هرگز فراموش نکند، یا ببخشد و فراموش کند اما دوباره همان اشتباه را تکرار کند؟","بخشش بدون فراموشی","بخشش همراه با احتمال تکرار"],
+["روابط و اعتماد","در یک رابطه همیشه حقیقت را بشنوی حتی اگر دردناک باشد، یا فقط حقیقت‌هایی را بشنوی که آمادگی شنیدنشان را داری؟","حقیقت کامل","حقیقت محدود"],
+["روابط و اعتماد","به کسی اعتماد کنی که شایستهٔ آن است اما هیچ تضمینی وجود ندارد، یا از اعتماد به همه دوری کنی و امنیت بیشتری داشته باشی؟","اعتماد بدون تضمین","امنیت بدون اعتماد"],
+["روابط و اعتماد","فردی که دوستش داری به رؤیایش برسد اما از تو دور شود، یا کنار تو بماند اما از رؤیایش دست بکشد؟","موفقیت او","ماندن او"],
 
-["زندگی و جهان","در یک شهر بزرگ و مدرن زندگی کنید؟","در روستایی آرام و سرسبز زندگی کنید؟"],
-["زندگی و جهان","تمام قاره‌های جهان را ببینید؟","تمام اقیانوس‌های جهان را کشف کنید؟"],
-["زندگی و جهان","یک سال در گذشته زندگی کنید؟","یک سال در آینده زندگی کنید؟"],
-["زندگی و جهان","در تمام فصل‌ها بهار داشته باشید؟","در تمام فصل‌ها پاییز داشته باشید؟"],
-["زندگی و جهان","خانه‌ای کنار دریا داشته باشید؟","خانه‌ای در میان جنگل داشته باشید؟"],
-["زندگی و جهان","بتوانید با حیوانات صحبت کنید؟","بتوانید زبان تمام انسان‌ها را بفهمید؟"],
-["زندگی و جهان","یک سفر طولانی به فضا داشته باشید؟","یک سفر طولانی به اعماق اقیانوس داشته باشید؟"],
-["زندگی و جهان","در جهانی بدون ترافیک زندگی کنید؟","در جهانی بدون آلودگی زندگی کنید؟"],
-["زندگی و جهان","هر روز طلوع خورشید را در مکانی تازه ببینید؟","هر شب آسمان پرستاره‌ای متفاوت ببینید؟"],
-["زندگی و جهان","بتوانید یک مکان ناشناخته روی زمین کشف کنید؟","بتوانید یک گونهٔ جدید از جانوران کشف کنید؟"],
+["قدرت و ثروت","ثروتی بسیار بزرگ داشته باشی اما هیچ‌وقت نتوانی به کسی اعتماد کنی، یا زندگی ساده‌ای داشته باشی و چند نفر کاملاً قابل اعتماد کنارت باشند؟","ثروت و بی‌اعتمادی","زندگی ساده و اعتماد"],
+["قدرت و ثروت","قدرت تغییر زندگی میلیون‌ها نفر را داشته باشی اما تصمیم‌هایت همیشه مورد انتقاد قرار بگیرند، یا زندگی خودت را کاملاً کنترل کنی؟","مسئولیت بزرگ","کنترل زندگی شخصی"],
+["قدرت و ثروت","در کاری که دوست نداری به بالاترین جایگاه برسی، یا در کاری که عاشقش هستی همیشه یک فرد معمولی باقی بمانی؟","جایگاه بالا","علاقهٔ واقعی"],
+["قدرت و ثروت","تمام امکانات دنیا را داشته باشی اما نتوانی هیچ‌چیز را از صفر بسازی، یا امکانات کمی داشته باشی اما هرچه می‌خواهی خلق کنی؟","داشتن همه‌چیز","ساختن از صفر"],
+["قدرت و ثروت","یک بار بتوانی تمام مشکلات مالی خانواده‌ات را حل کنی اما رؤیای شخصی خودت را کنار بگذاری، یا رؤیایت را دنبال کنی؟","کمک به خانواده","دنبال‌کردن رؤیا"],
+["قدرت و ثروت","به شهرت جهانی برسی اما حریم خصوصی نداشته باشی، یا ناشناس بمانی اما زندگی کاملاً آزاد داشته باشی؟","شهرت جهانی","آزادی و ناشناسی"],
+["قدرت و ثروت","همیشه بهترین تصمیم اقتصادی را بگیری اما از لذت‌های ساده محروم شوی، یا از زندگی لذت ببری اما گاهی تصمیم‌های مالی اشتباه بگیری؟","ثبات مالی","لذت و تجربه"],
+["قدرت و ثروت","یک فرصت برای ساختن امپراتوری بزرگی داشته باشی اما تمام مسئولیتش بر دوش تو باشد، یا زندگی آرامی بدون قدرت و نفوذ داشته باشی؟","قدرت و مسئولیت","آرامش و سادگی"],
+["قدرت و ثروت","همه بدانند تو فرد موفقی هستی اما خودت احساس رضایت نکنی، یا از زندگی راضی باشی اما هیچ‌کس موفقیتت را نبیند؟","اعتبار عمومی","رضایت درونی"],
+["قدرت و ثروت","بتوانی یک مشکل بزرگ جهانی را حل کنی اما نامت برای همیشه فراموش شود، یا به شهرت برسی بدون آنکه تغییر مهمی ایجاد کرده باشی؟","اثرگذاری بدون شهرت","شهرت بدون اثرگذاری"],
 
-["عجیب و غیرممکن","نامرئی شوید؟","بتوانید از دیوارها عبور کنید؟"],
-["عجیب و غیرممکن","بتوانید پرواز کنید؟","بتوانید زیر آب نفس بکشید؟"],
-["عجیب و غیرممکن","یک روز را بارها تکرار کنید؟","یک روز را متوقف کنید؟"],
-["عجیب و غیرممکن","یک ربات هوشمند به‌عنوان دستیار داشته باشید؟","یک ماشین زمان در اختیار داشته باشید؟"],
-["عجیب و غیرممکن","بتوانید با یک نسخهٔ دیگر از خودتان ملاقات کنید؟","بتوانید با یک شخصیت تاریخی ملاقات کنید؟"],
-["عجیب و غیرممکن","در یک قلعهٔ اسرارآمیز زندگی کنید؟","در یک سفینهٔ فضایی زندگی کنید؟"],
-["عجیب و غیرممکن","هر غذایی را با فکر کردن آماده کنید؟","هر وسیله‌ای را با فکر کردن جابه‌جا کنید؟"],
-["عجیب و غیرممکن","بتوانید یک روز با دایناسورها زندگی کنید؟","بتوانید یک روز در تمدنی باستانی زندگی کنید؟"],
-["عجیب و غیرممکن","یک دروازه به هر نقطهٔ زمین داشته باشید؟","یک دروازه به هر سیارهٔ شناخته‌شده داشته باشید؟"],
-["عجیب و غیرممکن","بتوانید یک قانون طبیعت را برای یک ساعت تغییر دهید؟","بتوانید یک اختراع کاملاً جدید بسازید؟"]
+["ذهن و انتخاب","تمام پاسخ‌های درست را بدانی اما دیگر هیچ پرسشی برایت جذاب نباشد، یا همیشه کنجکاو بمانی اما پاسخ بسیاری از پرسش‌ها را ندانی؟","دانستن پاسخ‌ها","حفظ کنجکاوی"],
+["ذهن و انتخاب","بتوانی تمام ترس‌هایت را از بین ببری اما بخشی از احتیاطت را نیز از دست بدهی، یا ترس‌هایت را حفظ کنی و محتاط بمانی؟","زندگی بدون ترس","احتیاط همراه با ترس"],
+["ذهن و انتخاب","هرگز از تصمیمی پشیمان نشوی چون احساس پشیمانی را از دست می‌دهی، یا تمام احساساتت را حفظ کنی و احتمال پشیمانی داشته باشی؟","نبود پشیمانی","حفظ تمام احساسات"],
+["ذهن و انتخاب","بتوانی افکار خودت را کاملاً کنترل کنی اما خلاقیتت کمتر شود، یا ذهنی آزاد و غیرقابل‌پیش‌بینی داشته باشی؟","کنترل ذهن","آزادی ذهن"],
+["ذهن و انتخاب","یک پاسخ قطعی برای معنای زندگی پیدا کنی اما دیگر هدف تازه‌ای نداشته باشی، یا تا پایان عمر در جست‌وجوی معنا بمانی؟","پاسخ قطعی","جست‌وجوی همیشگی"],
+["ذهن و انتخاب","همیشه از اشتباهات دیگران درس بگیری اما هرگز تجربهٔ شخصی تازه‌ای نداشته باشی، یا خودت همه‌چیز را تجربه کنی و بهای اشتباهات را بپردازی؟","یادگیری از دیگران","تجربهٔ شخصی"],
+["ذهن و انتخاب","تمام توانایی‌هایت را دقیقاً بشناسی اما نتوانی از آن‌ها فراتر بروی، یا هرگز محدودیت‌هایت را ندانی و همیشه احتمال پیشرفت داشته باشی؟","شناخت کامل توانایی‌ها","امکان رشد نامحدود"],
+["ذهن و انتخاب","بتوانی هر مسئله‌ای را حل کنی اما دیگر هیچ‌کس به کمکت نیاز نداشته باشد، یا همیشه برای دیگران مفید باشی اما بعضی مشکلات را حل‌نشده ببینی؟","توانایی کامل","مفیدبودن برای دیگران"],
+["ذهن و انتخاب","یک حقیقت دربارهٔ جهان کشف کنی که تمام باورهایت را تغییر دهد، یا باورهای فعلی‌ات را حفظ کنی و هرگز آن حقیقت را ندانی؟","کشف حقیقت","حفظ باورها"],
+["ذهن و انتخاب","در هر انتخاب فقط یک راه پیش رویت باشد و از نتیجه مطمئن باشی، یا همیشه چند راه داشته باشی اما هیچ تضمینی وجود نداشته باشد؟","قطعیت بدون انتخاب","آزادی همراه با ریسک"]
 ];
 
-let current = 0;
-let selected = false;
-
-function getVotes(){
- try{return JSON.parse(localStorage.getItem("dilex_votes") || "{}")}
- catch(e){return {}}
-}
-function saveVotes(data){
- localStorage.setItem("dilex_votes",JSON.stringify(data));
-}
-function faNumber(n){return n.toLocaleString("fa-IR")}
+let current=0;
+let answered=false;
+const $=id=>document.getElementById(id);
 
 function showQuestion(){
- selected=false;
+ answered=false;
  const q=questions[current];
- document.getElementById("category").textContent=q[0];
- document.getElementById("question").textContent="اگر مجبور به انتخاب باشید، کدام را برمی‌گزینید؟";
- document.getElementById("a").textContent=q[1];
- document.getElementById("b").textContent=q[2];
- document.getElementById("a").disabled=false;
- document.getElementById("b").disabled=false;
- document.getElementById("a").className="option";
- document.getElementById("b").className="option";
- document.getElementById("results").style.display="none";
- document.getElementById("next").style.display="none";
- document.getElementById("counter").textContent=
- "سؤال "+faNumber(current+1)+" از "+faNumber(questions.length);
- document.getElementById("progress").style.width=
- ((current+1)/questions.length*100)+"%";
+ $("category").textContent="دوراهی شمارهٔ "+(current+1);
+ $("question").textContent=q[1];
+ $("optionA").textContent=q[2];
+ $("optionB").textContent=q[3];
+ $("optionA").disabled=false;
+ $("optionB").disabled=false;
+ $("optionA").className="option";
+ $("optionB").className="option";
+ $("next").style.display="none";
+ $("counter").textContent=(current+1)+" از "+questions.length;
+ $("progress").style.width=((current+1)/questions.length*100)+"%";
 }
 
-function vote(choice){
- if(selected)return;
- selected=true;
- const q=questions[current];
- const votes=getVotes();
- const id="q"+current;
- if(!votes[id])votes[id]=[0,0];
- votes[id][choice]++;
- saveVotes(votes);
-
- document.getElementById("a").disabled=true;
- document.getElementById("b").disabled=true;
- document.getElementById(choice===0?"a":"b").classList.add("selected");
- document.getElementById(choice===0?"b":"a").classList.add("other");
-
- const a=votes[id][0], b=votes[id][1], total=a+b;
- const pa=Math.round(a/total*100);
- const pb=100-pa;
-
- document.getElementById("labelA").textContent=q[1];
- document.getElementById("labelB").textContent=q[2];
- document.getElementById("percentA").textContent=faNumber(pa)+"٪";
- document.getElementById("percentB").textContent=faNumber(pb)+"٪";
- document.getElementById("barA").style.width=pa+"%";
- document.getElementById("barB").style.width=pb+"%";
- document.getElementById("total").textContent=
- "مجموع رأی‌های ثبت‌شده در این مرورگر: "+faNumber(total);
- document.getElementById("results").style.display="block";
- document.getElementById("next").style.display="inline-block";
+function choose(n){
+ if(answered)return;
+ answered=true;
+ const selected=n===0?"optionA":"optionB";
+ $(selected).classList.add("chosen");
+ $("optionA").disabled=true;
+ $("optionB").disabled=true;
+ $("next").style.display="inline-block";
+ $("next").textContent=current===questions.length-1?"شروع دوباره ↻":"دوراهی بعدی ←";
 }
 
 function nextQuestion(){
- current=(current+1)%questions.length;
+ if(!answered)return;
+ current++;
+ if(current>=questions.length)current=0;
  showQuestion();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-
 showQuestion();
 </script>
 </body>
