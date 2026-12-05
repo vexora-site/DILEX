@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DILEX | دو انتخاب، یک تصمیم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --red:#9e2639;
+  --gold:#c49a43;
+  --cream:#fffaf0;
+  --ink:#302b2a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Vazirmatn,sans-serif;
+ background:var(--cream);
+ color:var(--ink);
+ min-height:100vh;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:18px 7%;border-bottom:1px solid #eadfc8;
+ background:#fffdf8;
+}
+.logo{font-size:27px;font-weight:800;color:var(--red);letter-spacing:2px}
+.logo span{color:var(--gold)}
+header small{color:#8a7762}
+main{max-width:850px;margin:35px auto;padding:15px;text-align:center}
+.mascot{
+ margin:10px auto 20px;
+ width:150px;height:150px;border-radius:50%;
+ background:linear-gradient(145deg,#fff,#f3e4c5);
+ border:3px solid var(--gold);
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;box-shadow:0 8px 25px #c49a4330;
+}
+.genie{font-size:75px;line-height:1.1}
+.lamp{font-size:28px}
+h1{font-size:29px;color:var(--red);margin:10px 0}
+.subtitle{color:#887966;margin-bottom:24px}
+.speech{
+ background:white;border:1px solid #ead9b4;border-radius:18px;
+ padding:20px;margin:18px auto;max-width:650px;
+ box-shadow:0 5px 20px #5d442010;
+}
+.speech strong{color:var(--gold)}
+.question{font-size:21px;font-weight:700;line-height:1.9;margin:10px 0}
+.progress{height:7px;background:#eee3d0;border-radius:20px;overflow:hidden;margin:20px 0}
+.progress div{height:100%;background:var(--gold);transition:.3s}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.option{
+ background:white;border:2px solid #e9dcc3;border-radius:16px;
+ padding:22px 12px;font:inherit;font-size:17px;font-weight:700;
+ cursor:pointer;transition:.2s;color:var(--ink);min-height:95px;
+}
+.option:hover{border-color:var(--gold);transform:translateY(-3px)}
+.option:disabled{cursor:default;transform:none}
+.option.selected{background:#f8ebcf;border-color:var(--gold)}
+.option.other{opacity:.75}
+.results{
+ background:#fff;border:1px solid #eadfc8;border-radius:16px;
+ padding:18px;margin:20px 0;text-align:right;display:none
+}
+.result-line{display:flex;justify-content:space-between;margin:10px 0}
+.bar{height:12px;background:#eee8dc;border-radius:20px;overflow:hidden}
+.bar div{height:100%;background:var(--red);border-radius:20px}
+.bar.gold div{background:var(--gold)}
+.total{text-align:center;color:#887966;margin-top:15px;font-size:14px}
+.next{
+ background:var(--red);color:white;border:0;border-radius:12px;
+ padding:14px 35px;font:inherit;font-weight:700;cursor:pointer;
+ margin:10px;display:none
+}
+.next:hover{background:#741b2b}
+.category{color:var(--gold);font-size:13px;font-weight:700}
+.counter{color:#99866c;font-size:13px;margin-top:15px}
+.note{font-size:12px;color:#9b8b78;margin:28px auto;line-height:2;max-width:600px}
+footer{text-align:center;padding:25px;color:#9a8871;font-size:13px}
+@media(max-width:560px){
+ header{padding:15px 5%}
+ .options{grid-template-columns:1fr;gap:10px}
+ .option{min-height:70px}
+ .question{font-size:18px}
+ h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DILE<span>X</span></div>
+ <small>One Question. Two Choices.</small>
+</header>
+
+<main>
+ <div class="mascot">
+  <div class="genie">🧞</div>
+  <div class="lamp">🪔</div>
+ </div>
+ <h1>به دنیای انتخاب‌ها خوش آمدید!</h1>
+ <div class="subtitle">DILO یک سؤال دارد؛ شما کدام را انتخاب می‌کنید؟</div>
+
+ <div class="speech">
+  <strong id="category">زندگی و جهان</strong>
+  <div class="question" id="question">در حال آماده‌سازی سؤال...</div>
+ </div>
+
+ <div class="progress"><div id="progress" style="width:2%"></div></div>
+ <div class="options">
+  <button class="option" id="a" onclick="vote(0)"></button>
+  <button class="option" id="b" onclick="vote(1)"></button>
+ </div>
+
+ <div class="results" id="results">
+  <strong>نتیجهٔ رأی‌ها</strong>
+  <div class="result-line"><span id="labelA"></span><b id="percentA">۰٪</b></div>
+  <div class="bar"><div id="barA" style="width:0%"></div></div>
+  <div class="result-line"><span id="labelB"></span><b id="percentB">۰٪</b></div>
+  <div class="bar gold"><div id="barB" style="width:0%"></div></div>
+  <div class="total" id="total"></div>
+ </div>
+
+ <button class="next" id="next" onclick="nextQuestion()">سؤال بعدی ←</button>
+ <div class="counter" id="counter"></div>
+ <p class="note">
+  در این نسخه، آمار فقط بر اساس رأی‌های ثبت‌شده در همین مرورگر است.
+  برای نمایش نتایج واقعی و مشترک میان تمام کاربران، باید پایگاه داده به سایت متصل شود.
+ </p>
+</main>
+<footer>© DILEX — انتخاب شما اهمیت دارد.</footer>
+
+<script>
+const questions = [
+["احساسی و روابط","همیشه حقیقت را بشنوید، حتی اگر ناراحت‌کننده باشد؟","همیشه آرامش داشته باشید، حتی اگر همهٔ حقیقت را ندانید؟"],
+["احساسی و روابط","دوستی عمیق با یک نفر داشته باشید؟","دوستان زیادی داشته باشید، اما رابطه‌ها سطحی باشند؟"],
+["احساسی و روابط","بتوانید احساسات دیگران را درک کنید؟","بتوانید افکار دیگران را بخوانید؟"],
+["احساسی و روابط","یک بار دیگر با فردی از گذشته دیدار کنید؟","با فردی از آینده آشنا شوید؟"],
+["احساسی و روابط","همیشه مورد احترام باشید؟","همیشه مورد علاقهٔ دیگران باشید؟"],
+["احساسی و روابط","ببخشید و رابطه‌ای را حفظ کنید؟","از رابطه‌ای آسیب‌زا برای همیشه فاصله بگیرید؟"],
+["احساسی و روابط","یک دوست کاملاً صادق داشته باشید؟","یک دوست همیشه وفادار داشته باشید؟"],
+["احساسی و روابط","بتوانید خاطره‌ای تلخ را فراموش کنید؟","بتوانید خاطره‌ای زیبا را دوباره تجربه کنید؟"],
+["احساسی و روابط","همیشه حرف درست را در زمان مناسب بزنید؟","همیشه سکوت درست را انتخاب کنید؟"],
+["احساسی و روابط","زندگی آرامی در کنار نزدیکان داشته باشید؟","زندگی پرماجرایی با افراد جدید تجربه کنید؟"],
+
+["پول و قدرت","ثروت زیادی داشته باشید، اما وقت آزاد کمی؟","وقت آزاد زیادی داشته باشید، اما درآمد معمولی؟"],
+["پول و قدرت","یک کسب‌وکار موفق بسازید؟","در یک شغل مورد علاقه به موفقیت برسید؟"],
+["پول و قدرت","قدرت تصمیم‌گیری برای یک شهر را داشته باشید؟","ثروت کافی برای کمک به یک شهر را داشته باشید؟"],
+["پول و قدرت","همهٔ وسایل مورد نیازتان رایگان باشند؟","تمام سفرهایتان رایگان باشند؟"],
+["پول و قدرت","در سن کم به موفقیت بزرگ برسید؟","در سن بالاتر به موفقیتی پایدار برسید؟"],
+["پول و قدرت","یک سال بدون کار زندگی کنید؟","یک سال در شغل رؤیایی خود کار کنید؟"],
+["پول و قدرت","بهترین خانهٔ شهر را داشته باشید؟","بتوانید هر سال به هر کشوری سفر کنید؟"],
+["پول و قدرت","درآمد بسیار بالا با مسئولیت زیاد داشته باشید؟","درآمد متوسط با مسئولیت کم داشته باشید؟"],
+["پول و قدرت","بتوانید یک شرکت بزرگ تأسیس کنید؟","بتوانید یک مدرسهٔ بزرگ و رایگان بسازید؟"],
+["پول و قدرت","همیشه بهترین فرصت‌ها را بشناسید؟","همیشه بهترین زمان تصمیم‌گیری را تشخیص دهید؟"],
+
+["ذهن و تصمیم‌گیری","حافظه‌ای کاملاً دقیق داشته باشید؟","قدرت یادگیری هر مهارتی را در زمان کوتاه داشته باشید؟"],
+["ذهن و تصمیم‌گیری","پاسخ یک پرسش علمی حل‌نشده را بدانید؟","پاسخ یک پرسش تاریخی حل‌نشده را بدانید؟"],
+["ذهن و تصمیم‌گیری","بتوانید آیندهٔ خود را ببینید؟","بتوانید گذشتهٔ خود را دوباره مشاهده کنید؟"],
+["ذهن و تصمیم‌گیری","در هر بحثی بهترین استدلال را پیدا کنید؟","در هر مسئله‌ای بهترین راه‌حل را پیدا کنید؟"],
+["ذهن و تصمیم‌گیری","هر زبانی را به‌سرعت یاد بگیرید؟","هر ساز موسیقی را به‌خوبی بنوازید؟"],
+["ذهن و تصمیم‌گیری","هرگز اشتباه محاسباتی نکنید؟","هرگز نام و چهرهٔ افراد را فراموش نکنید؟"],
+["ذهن و تصمیم‌گیری","بتوانید خواب‌های خود را کنترل کنید؟","بتوانید تمرکز خود را کاملاً مدیریت کنید؟"],
+["ذهن و تصمیم‌گیری","همیشه تصمیم‌های سریع و درست بگیرید؟","برای هر تصمیم زمان کافی داشته باشید؟"],
+["ذهن و تصمیم‌گیری","یک کتابخانه با تمام دانش جهان داشته باشید؟","یک معلم داشته باشید که هر موضوعی را به شما بیاموزد؟"],
+["ذهن و تصمیم‌گیری","بتوانید هر مسئله‌ای را تجزیه‌وتحلیل کنید؟","بتوانید برای هر مسئله‌ای ایده‌ای خلاقانه پیدا کنید؟"],
+
+["زندگی و جهان","در یک شهر بزرگ و مدرن زندگی کنید؟","در روستایی آرام و سرسبز زندگی کنید؟"],
+["زندگی و جهان","تمام قاره‌های جهان را ببینید؟","تمام اقیانوس‌های جهان را کشف کنید؟"],
+["زندگی و جهان","یک سال در گذشته زندگی کنید؟","یک سال در آینده زندگی کنید؟"],
+["زندگی و جهان","در تمام فصل‌ها بهار داشته باشید؟","در تمام فصل‌ها پاییز داشته باشید؟"],
+["زندگی و جهان","خانه‌ای کنار دریا داشته باشید؟","خانه‌ای در میان جنگل داشته باشید؟"],
+["زندگی و جهان","بتوانید با حیوانات صحبت کنید؟","بتوانید زبان تمام انسان‌ها را بفهمید؟"],
+["زندگی و جهان","یک سفر طولانی به فضا داشته باشید؟","یک سفر طولانی به اعماق اقیانوس داشته باشید؟"],
+["زندگی و جهان","در جهانی بدون ترافیک زندگی کنید؟","در جهانی بدون آلودگی زندگی کنید؟"],
+["زندگی و جهان","هر روز طلوع خورشید را در مکانی تازه ببینید؟","هر شب آسمان پرستاره‌ای متفاوت ببینید؟"],
+["زندگی و جهان","بتوانید یک مکان ناشناخته روی زمین کشف کنید؟","بتوانید یک گونهٔ جدید از جانوران کشف کنید؟"],
+
+["عجیب و غیرممکن","نامرئی شوید؟","بتوانید از دیوارها عبور کنید؟"],
+["عجیب و غیرممکن","بتوانید پرواز کنید؟","بتوانید زیر آب نفس بکشید؟"],
+["عجیب و غیرممکن","یک روز را بارها تکرار کنید؟","یک روز را متوقف کنید؟"],
+["عجیب و غیرممکن","یک ربات هوشمند به‌عنوان دستیار داشته باشید؟","یک ماشین زمان در اختیار داشته باشید؟"],
+["عجیب و غیرممکن","بتوانید با یک نسخهٔ دیگر از خودتان ملاقات کنید؟","بتوانید با یک شخصیت تاریخی ملاقات کنید؟"],
+["عجیب و غیرممکن","در یک قلعهٔ اسرارآمیز زندگی کنید؟","در یک سفینهٔ فضایی زندگی کنید؟"],
+["عجیب و غیرممکن","هر غذایی را با فکر کردن آماده کنید؟","هر وسیله‌ای را با فکر کردن جابه‌جا کنید؟"],
+["عجیب و غیرممکن","بتوانید یک روز با دایناسورها زندگی کنید؟","بتوانید یک روز در تمدنی باستانی زندگی کنید؟"],
+["عجیب و غیرممکن","یک دروازه به هر نقطهٔ زمین داشته باشید؟","یک دروازه به هر سیارهٔ شناخته‌شده داشته باشید؟"],
+["عجیب و غیرممکن","بتوانید یک قانون طبیعت را برای یک ساعت تغییر دهید؟","بتوانید یک اختراع کاملاً جدید بسازید؟"]
+];
+
+let current = 0;
+let selected = false;
+
+function getVotes(){
+ try{return JSON.parse(localStorage.getItem("dilex_votes") || "{}")}
+ catch(e){return {}}
+}
+function saveVotes(data){
+ localStorage.setItem("dilex_votes",JSON.stringify(data));
+}
+function faNumber(n){return n.toLocaleString("fa-IR")}
+
+function showQuestion(){
+ selected=false;
+ const q=questions[current];
+ document.getElementById("category").textContent=q[0];
+ document.getElementById("question").textContent="اگر مجبور به انتخاب باشید، کدام را برمی‌گزینید؟";
+ document.getElementById("a").textContent=q[1];
+ document.getElementById("b").textContent=q[2];
+ document.getElementById("a").disabled=false;
+ document.getElementById("b").disabled=false;
+ document.getElementById("a").className="option";
+ document.getElementById("b").className="option";
+ document.getElementById("results").style.display="none";
+ document.getElementById("next").style.display="none";
+ document.getElementById("counter").textContent=
+ "سؤال "+faNumber(current+1)+" از "+faNumber(questions.length);
+ document.getElementById("progress").style.width=
+ ((current+1)/questions.length*100)+"%";
+}
+
+function vote(choice){
+ if(selected)return;
+ selected=true;
+ const q=questions[current];
+ const votes=getVotes();
+ const id="q"+current;
+ if(!votes[id])votes[id]=[0,0];
+ votes[id][choice]++;
+ saveVotes(votes);
+
+ document.getElementById("a").disabled=true;
+ document.getElementById("b").disabled=true;
+ document.getElementById(choice===0?"a":"b").classList.add("selected");
+ document.getElementById(choice===0?"b":"a").classList.add("other");
+
+ const a=votes[id][0], b=votes[id][1], total=a+b;
+ const pa=Math.round(a/total*100);
+ const pb=100-pa;
+
+ document.getElementById("labelA").textContent=q[1];
+ document.getElementById("labelB").textContent=q[2];
+ document.getElementById("percentA").textContent=faNumber(pa)+"٪";
+ document.getElementById("percentB").textContent=faNumber(pb)+"٪";
+ document.getElementById("barA").style.width=pa+"%";
+ document.getElementById("barB").style.width=pb+"%";
+ document.getElementById("total").textContent=
+ "مجموع رأی‌های ثبت‌شده در این مرورگر: "+faNumber(total);
+ document.getElementById("results").style.display="block";
+ document.getElementById("next").style.display="inline-block";
+}
+
+function nextQuestion(){
+ current=(current+1)%questions.length;
+ showQuestion();
+}
+
+showQuestion();
+</script>
+</body>
+</html>
